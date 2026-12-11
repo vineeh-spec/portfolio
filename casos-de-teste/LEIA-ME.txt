@@ -1,0 +1,67 @@
+LEIA-ME: Casos de Teste do Sauce Demo
+======================================
+
+Casos de teste escritos e executados por Vinicius Nascimento no site de
+demonstração Sauce Demo (https://www.saucedemo.com), como parte do portfólio de QA.
+
+
+1. O que é um caso de teste?
+---------------------------
+Um caso de teste é uma "receita" que diz exatamente o que fazer no site e qual
+resultado deveria aparecer. Outra pessoa (ou você mesmo, outro dia) consegue
+repetir o teste do mesmo jeito e chegar à mesma conclusão.
+
+Um caso de teste normalmente tem:
+- Pré-condição: o que precisa estar pronto antes de começar (ex.: estar logado).
+- Passos: o que fazer, em ordem (1, 2, 3...).
+- Resultado esperado: o que o site DEVERIA fazer se estivesse funcionando certo.
+- Resultado obtido: o que o site REALMENTE fez quando o teste foi executado.
+- Status: "Passou" quando o obtido é igual ao esperado; "Falhou" quando é diferente.
+
+
+2. O que tem na planilha
+------------------------
+Arquivo: Casos_de_Teste_Sauce_Demo.xlsx
+
+Aba "Casos de Teste": 21 casos, de CT-01 a CT-21.
+- ID: código do caso (CT = Caso de Teste).
+- Módulo: parte do site testada (Login, Lista de produtos, Ordenação,
+  Página do produto, Carrinho, Checkout, Logout).
+- Título: o que o caso verifica, em poucas palavras.
+- Pré-condição: situação antes de começar.
+- Usuário: quem faz login (standard_user, problem_user ou locked_out_user).
+- Passos: o passo a passo numerado.
+- Resultado esperado: o comportamento correto do site.
+- Resultado obtido: o que aconteceu de verdade.
+- Status: Passou (verde) ou Falhou (vermelho).
+- Bug relacionado: se o caso falhou por causa de um bug já registrado
+  no relatório de bugs deste repositório, o número aparece aqui (ex.: BUG-04).
+- Prioridade: importância do teste (Alta, Média, Baixa).
+- Evidência: caminho do print, quando o caso falhou (pasta evidencias/).
+
+Aba "Resumo": quantos casos passaram e falharam, o resultado por usuário,
+a lista dos casos que falharam com os bugs relacionados e algumas observações.
+
+Todos os 21 casos foram executados de verdade no site na noite de 10/12/2026
+(22:57, horário de Fortaleza), usando um navegador automático (Playwright).
+Por isso "Resultado obtido" e "Status" mostram o que o site fez, não uma suposição.
+
+
+3. Como ler o resultado
+-----------------------
+- 21 casos: 14 passaram e 7 falharam.
+- Com o standard_user, tudo passou. Ele serve de "referência" de como o site
+  deveria funcionar.
+- As 7 falhas foram todas com o problem_user e batem com os bugs do
+  relatório: BUG-01, 02, 03, 04, 05, 06, 07, 08 e 09. Não apareceu bug novo.
+- Exemplo: abra o CT-16. O esperado é o contador ser igual aos itens do carrinho.
+  O obtido mostra contador 4 com 3 itens no carrinho. Por isso falhou, e está
+  ligado ao BUG-04. O print está em evidencias/CT-16.png.
+
+
+4. Diferença entre caso de teste e relatório de bug
+--------------------------------------------------
+- O caso de teste é planejado ANTES e verifica se algo funciona.
+- O relatório de bug é escrito DEPOIS, quando um caso falha, para explicar o defeito.
+Por isso os dois se completam: os casos de teste mostram o que foi verificado,
+e o relatório mostra os defeitos encontrados.
