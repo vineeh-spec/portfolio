@@ -52,6 +52,13 @@ Todos os prints anotados estão na pasta [`evidencias/`](evidencias/). A numera�
 - [Relatório de teste completo (PDF, 1 página)](Relatorio_Teste_QA_Sauce_Demo_Vinicius.pdf)
 - [Vídeo do fluxo testado (MP4)](sauce-demo-tour.mp4)
 
+### Casos de teste
+
+Escrevi e executei 21 casos de teste no Sauce Demo, cobrindo login, lista de produtos, ordenação, página do produto, carrinho, checkout e logout. **14 passaram e 7 falharam**. As 7 falhas foram todas com o `problem_user` (CT-07, CT-10, CT-12, CT-15, CT-16, CT-17 e CT-20) e estão ligadas aos bugs 01 a 09 já documentados acima. Nenhum bug novo foi encontrado.
+
+- [Planilha de casos de teste (Excel)](casos-de-teste/Casos_de_Teste_Sauce_Demo.xlsx)
+- [Pasta com a planilha, o LEIA-ME e os prints das falhas](casos-de-teste/)
+
 ## Próximos passos
 
 Escrever casos de teste para login, carrinho e checkout e fazer novo reteste dos defeitos após as correções.
